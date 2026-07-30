@@ -26,6 +26,7 @@ const include = [
   "src/popup/popup.html",
   "src/popup/popup.css",
   "src/popup/popup.js",
+  "src/popup/icon.png",
 ];
 
 fs.mkdirSync(outDir, { recursive: true });

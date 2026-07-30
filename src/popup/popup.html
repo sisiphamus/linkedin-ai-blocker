@@ -3,70 +3,67 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LinkedIn CR Blocker</title>
+    <title>CR Blocker</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <header>
       <div class="brand">
-        <span class="dot" aria-hidden="true"></span>
+        <img class="logo" src="icon.png" width="20" height="20" alt="" />
         <div>
-          <h1>LinkedIn CR Blocker</h1>
-          <p class="sub">Uses LinkedIn Content Credentials marks. Local only.</p>
+          <h1>CR Blocker</h1>
+          <p class="sub">LinkedIn Content Credentials · local</p>
         </div>
       </div>
       <label class="switch" title="Enable">
         <input type="checkbox" id="enabled" />
-        <span>On</span>
+        <span class="switch-ui" aria-hidden="true"></span>
       </label>
     </header>
 
-    <section>
+    <section class="panel">
       <label class="field">
-        <span>What to block</span>
+        <span>Block</span>
         <select id="mode">
-          <option value="ai-only">AI only (from CR details)</option>
-          <option value="all-cr">Any Content Credentials mark</option>
+          <option value="ai-only">AI only</option>
+          <option value="all-cr">Any CR mark</option>
         </select>
       </label>
 
       <label class="field">
         <span>Action</span>
         <select id="action">
-          <option value="blur">Blur + overlay</option>
-          <option value="hide">Hide image</option>
-          <option value="badge">Badge only</option>
+          <option value="blur">Blur</option>
+          <option value="hide">Hide</option>
+          <option value="badge">Badge</option>
         </select>
       </label>
 
-      <label class="check">
-        <input type="checkbox" id="blockUnknownCr" />
-        <span>In AI-only mode, also block CR when AI is unconfirmed</span>
-      </label>
-
-      <label class="check">
-        <input type="checkbox" id="inspectPanels" />
-        <span>Open CR panels to read AI assertion (recommended)</span>
-      </label>
-
-      <label class="check">
-        <input type="checkbox" id="collapsePosts" />
-        <span>Collapse whole post when media is blocked</span>
-      </label>
+      <div class="checks">
+        <label class="check">
+          <input type="checkbox" id="blockUnknownCr" />
+          <span>Block unconfirmed CR</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="inspectPanels" />
+          <span>Read CR panels</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="collapsePosts" />
+          <span>Collapse posts</span>
+        </label>
+      </div>
     </section>
 
     <section class="stats">
       <div><strong id="blocked">0</strong><span>blocked</span></div>
       <div><strong id="scanned">0</strong><span>scanned</span></div>
-      <div><strong id="revealed">0</strong><span>revealed</span></div>
+      <div><strong id="revealed">0</strong><span>shown</span></div>
     </section>
 
     <footer>
-      <button type="button" id="resetStats" class="ghost">Reset stats</button>
-      <p class="note">
-        LinkedIn only shows CR when C2PA credentials are present. This extension
-        does not magically detect unlabeled AI images.
-      </p>
+      <button type="button" id="resetStats" class="ghost">Reset</button>
+      <p class="note">Only filters media LinkedIn marks with CR / C2PA.</p>
     </footer>
 
     <script type="module" src="popup.js"></script>

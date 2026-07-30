@@ -216,9 +216,9 @@ function applyBlock(media, container, info) {
     overlay.className = "human-only-overlay";
     overlay.setAttribute("data-human-only-ignore", "1");
     overlay.innerHTML = `
-      <strong>Likely AI image</strong>
+      <strong>AI media</strong>
       <span class="human-only-reason"></span>
-      <button type="button" class="human-only-reveal">Show once</button>
+      <button type="button" class="human-only-reveal">Show</button>
     `;
     const style = getComputedStyle(host);
     if (style.position === "static") {

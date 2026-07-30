@@ -1,6 +1,6 @@
 {
   "name": "linkedin-cr-blocker",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Free extension that hides LinkedIn images marked with Content Credentials (CR) as AI-generated",
   "type": "module",
