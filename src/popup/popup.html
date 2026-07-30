@@ -3,68 +3,110 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LinkedIn AI Blocked</title>
+    <title>LinkedIn AI Blocker</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <header>
-      <div class="brand">
-        <img class="logo" src="icon.png" width="20" height="20" alt="" />
-        <div>
-          <h1>LinkedIn AI Blocked</h1>
-          <p class="sub">Content Credentials · local</p>
-        </div>
+    <div class="shell" data-enabled="true">
+      <!-- Liquid substrate -->
+      <div class="liquid" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+        <span class="caustic"></span>
+        <span class="grain"></span>
+        <span class="vignette"></span>
       </div>
-      <label class="switch" title="Enable">
-        <input type="checkbox" id="enabled" />
-        <span class="switch-ui" aria-hidden="true"></span>
-      </label>
-    </header>
 
-    <section class="panel">
-      <label class="field">
-        <span>Block</span>
-        <select id="mode">
-          <option value="ai-only">AI only</option>
-          <option value="all-cr">Any CR mark</option>
-        </select>
-      </label>
+      <div class="glass">
+        <div class="glass-edge" aria-hidden="true"></div>
+        <div class="glass-shine" aria-hidden="true"></div>
 
-      <label class="field">
-        <span>Action</span>
-        <select id="action">
-          <option value="blur">Blur</option>
-          <option value="hide">Hide</option>
-          <option value="badge">Badge</option>
-        </select>
-      </label>
+        <header class="top">
+          <div class="brand">
+            <div class="logo-wrap">
+              <img class="logo" src="icon.png" width="22" height="22" alt="" />
+            </div>
+            <div class="titles">
+              <h1>LinkedIn AI Blocker</h1>
+              <p class="sub">Content Credentials · on-device</p>
+            </div>
+          </div>
+          <label class="switch" title="Enable">
+            <input type="checkbox" id="enabled" />
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-thumb"></span>
+            </span>
+          </label>
+        </header>
 
-      <div class="checks">
-        <label class="check">
-          <input type="checkbox" id="blockUnknownCr" />
-          <span>Block unconfirmed CR</span>
-        </label>
-        <label class="check">
-          <input type="checkbox" id="inspectPanels" />
-          <span>Read CR panels</span>
-        </label>
-        <label class="check">
-          <input type="checkbox" id="collapsePosts" />
-          <span>Collapse posts</span>
-        </label>
+        <section class="panel">
+          <div class="panel-shine" aria-hidden="true"></div>
+
+          <div class="row-2">
+            <label class="field">
+              <span class="label">Block</span>
+              <div class="select-wrap">
+                <select id="mode">
+                  <option value="ai-only">AI only</option>
+                  <option value="all-cr">Any CR mark</option>
+                </select>
+              </div>
+            </label>
+            <label class="field">
+              <span class="label">Action</span>
+              <div class="select-wrap">
+                <select id="action">
+                  <option value="blur">Blur</option>
+                  <option value="hide">Hide</option>
+                  <option value="badge">Badge</option>
+                </select>
+              </div>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="checks">
+            <label class="check">
+              <input type="checkbox" id="blockUnknownCr" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="check-text">Block unconfirmed CR</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="inspectPanels" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="check-text">Read CR panels</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="collapsePosts" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="check-text">Collapse posts</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="stats">
+          <div class="stat">
+            <strong id="blocked">0</strong>
+            <span>blocked</span>
+          </div>
+          <div class="stat">
+            <strong id="scanned">0</strong>
+            <span>scanned</span>
+          </div>
+          <div class="stat">
+            <strong id="revealed">0</strong>
+            <span>shown</span>
+          </div>
+        </section>
+
+        <footer class="foot">
+          <button type="button" id="resetStats" class="ghost">Reset</button>
+          <p class="note">Filters only CR-marked media on LinkedIn.</p>
+        </footer>
       </div>
-    </section>
-
-    <section class="stats">
-      <div><strong id="blocked">0</strong><span>blocked</span></div>
-      <div><strong id="scanned">0</strong><span>scanned</span></div>
-      <div><strong id="revealed">0</strong><span>shown</span></div>
-    </section>
-
-    <footer>
-      <button type="button" id="resetStats" class="ghost">Reset</button>
-      <p class="note">Only filters media LinkedIn marks with CR / C2PA.</p>
-    </footer>
+    </div>
 
     <script type="module" src="popup.js"></script>
   </body>

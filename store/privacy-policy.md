@@ -1,8 +1,8 @@
-# Privacy Policy — LinkedIn AI Blocked
+# Privacy Policy — LinkedIn AI Blocker
 
 **Last updated:** 2026-07-30
 
-LinkedIn AI Blocked (“the Extension”) is a free browser extension that blurs or hides LinkedIn images when LinkedIn shows Content Credentials (CR / C2PA) marks indicating AI generation or editing.
+LinkedIn AI Blocker (“the Extension”) is a free browser extension that blurs or hides LinkedIn images when LinkedIn shows Content Credentials (CR / C2PA) marks indicating AI generation or editing.
 
 ## What data we collect
 

@@ -2,7 +2,7 @@
 
 ## Name (max ~45 chars)
 
-LinkedIn AI Blocked
+LinkedIn AI Blocker
 
 ## Short description (max 132 chars)
 
@@ -10,7 +10,7 @@ Hide LinkedIn images marked with Content Credentials (CR) as AI-generated. Free,
 
 ## Detailed description
 
-LinkedIn AI Blocked helps you cut through AI-generated sludge on LinkedIn by acting on LinkedIn’s own Content Credentials (CR / C2PA) marks.
+LinkedIn AI Blocker helps you cut through AI-generated sludge on LinkedIn by acting on LinkedIn’s own Content Credentials (CR / C2PA) marks.
 
 What it does:
 • Finds Content Credentials (CR) badges on LinkedIn images and video

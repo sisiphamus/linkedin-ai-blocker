@@ -15,9 +15,17 @@ async function loadStats() {
   }
 }
 
+function syncShellEnabled(on) {
+  const shell = document.querySelector(".shell");
+  if (!shell) return;
+  shell.classList.toggle("is-off", !on);
+  shell.dataset.enabled = on ? "true" : "false";
+}
+
 async function init() {
   const s = await loadSettings();
   $("enabled").checked = s.enabled;
+  syncShellEnabled(s.enabled);
   $("mode").value = s.mode;
   $("action").value = s.action;
   $("blockUnknownCr").checked = s.blockUnknownCr;
@@ -29,9 +37,10 @@ async function init() {
     await saveSettings(patch);
   };
 
-  $("enabled").addEventListener("change", (e) =>
-    persist({ enabled: e.target.checked }),
-  );
+  $("enabled").addEventListener("change", (e) => {
+    syncShellEnabled(e.target.checked);
+    persist({ enabled: e.target.checked });
+  });
   $("mode").addEventListener("change", (e) => persist({ mode: e.target.value }));
   $("action").addEventListener("change", (e) =>
     persist({ action: e.target.value }),
