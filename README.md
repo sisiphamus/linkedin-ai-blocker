@@ -27,11 +27,24 @@ So this extension:
 
 ## Install (Chrome / Chromium / Edge / Brave)
 
+### Unpacked (dev)
+
 1. Open `chrome://extensions`
 2. Enable **Developer mode**
 3. **Load unpacked**
 4. Select this folder: `linkedin-cr-blocker` (the one that contains `manifest.json`)
 5. Open [linkedin.com](https://www.linkedin.com) and scroll the feed
+
+### Chrome Web Store (public)
+
+Store package + listing copy live under `store/`.
+
+```bash
+npm run pack:store
+# → store/dist/linkedin-cr-blocker-store.zip
+```
+
+Publish steps: **`store/PUBLISH.md`**. Listing text: **`store/listing.md`**. Privacy policy: **`store/privacy-policy.html`**.
 
 Firefox: load as a temporary add-on from `about:debugging` (MV3 support varies by version).
 

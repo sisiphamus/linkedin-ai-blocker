@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — LinkedIn CR Blocker</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      body {
+        max-width: 42rem;
+        margin: 2rem auto;
+        padding: 0 1rem 3rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin-top: 1.75rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+        padding: 0.5rem 0.6rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      .muted {
+        opacity: 0.75;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Privacy Policy — LinkedIn CR Blocker</h1>
+    <p class="muted">Last updated: 2026-07-30</p>
+
+    <p>
+      LinkedIn CR Blocker (“the Extension”) is a free browser extension that blurs
+      or hides LinkedIn images when LinkedIn shows Content Credentials (CR / C2PA)
+      marks indicating AI generation or editing.
+    </p>
+
+    <h2>What data we collect</h2>
+    <p><strong>None.</strong></p>
+    <p>The Extension does not:</p>
+    <ul>
+      <li>Collect personal information</li>
+      <li>Upload images, posts, or browsing data to any server</li>
+      <li>Use analytics, advertising, or tracking SDKs</li>
+      <li>Sell or share user data with third parties</li>
+      <li>Require an account</li>
+    </ul>
+
+    <h2>What runs on your device</h2>
+    <p>All detection and filtering runs <strong>locally in your browser</strong>.</p>
+    <p>The Extension may:</p>
+    <ul>
+      <li>
+        Read LinkedIn page content only to find Content Credentials controls and
+        associated media
+      </li>
+      <li>
+        Store your settings and local usage stats in <code>chrome.storage</code> on
+        your device
+      </li>
+      <li>Inject scripts/styles on LinkedIn pages to apply blur/hide UI</li>
+    </ul>
+
+    <h2>Permissions (why they exist)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Access to linkedin.com</td>
+          <td>Only place the Extension runs; finds CR marks and applies filters</td>
+        </tr>
+        <tr>
+          <td>storage</td>
+          <td>Save your settings and local stats</td>
+        </tr>
+        <tr>
+          <td>scripting</td>
+          <td>Apply the content script/styles on LinkedIn tabs reliably</td>
+        </tr>
+        <tr>
+          <td>tabs</td>
+          <td>
+            Detect when a LinkedIn tab finishes loading so filtering can start
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Third-party services</h2>
+    <p>
+      The Extension does not call third-party APIs for detection. LinkedIn is a
+      third-party site you already use; the Extension does not send data to
+      LinkedIn beyond normal browsing.
+    </p>
+
+    <h2>Children</h2>
+    <p>The Extension is not directed at children under 13.</p>
+
+    <h2>Changes</h2>
+    <p>
+      If this policy changes, the “Last updated” date will change. Continued use
+      after changes means you accept the updated policy.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For privacy questions about this Extension, contact the publisher listed on
+      the Chrome Web Store listing page.
+    </p>
+  </body>
+</html>

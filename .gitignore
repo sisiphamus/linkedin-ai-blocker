@@ -1,4 +1,9 @@
 node_modules/
 .DS_Store
 *.zip
+*.crx
+*.pem
 .chrome-profile/
+store/dist/
+store/screenshots/*.png
+store/screenshots/*.jpg
