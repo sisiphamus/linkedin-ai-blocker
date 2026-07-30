@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CR Blocker mock feed</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #f3f2ef;
+        margin: 0;
+        padding: 24px;
+      }
+      article {
+        background: #fff;
+        border-radius: 8px;
+        max-width: 560px;
+        margin: 0 auto 20px;
+        padding: 16px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+      }
+      .media {
+        position: relative;
+        margin-top: 12px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #ddd;
+      }
+      .media img {
+        display: block;
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+      }
+      .cr {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 2;
+        border: 0;
+        border-radius: 999px;
+        padding: 4px 8px;
+        font: 600 11px/1 system-ui;
+        background: rgba(0, 0, 0, 0.65);
+        color: #fff;
+        cursor: pointer;
+      }
+      .panel {
+        display: none;
+        margin-top: 8px;
+        padding: 10px;
+        background: #f8fafc;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+      .panel.open {
+        display: block;
+      }
+      h1 {
+        max-width: 560px;
+        margin: 0 auto 16px;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Mock LinkedIn feed (for manual extension testing)</h1>
+
+    <article role="article">
+      <p><strong>AI post</strong> — CR button has AI aria-label</p>
+      <div class="media">
+        <button
+          class="cr"
+          type="button"
+          aria-label="Content Credentials: AI was used to generate this image"
+        >
+          CR
+        </button>
+        <img
+          src="https://picsum.photos/seed/ai1/800/400"
+          alt="fake ai"
+          width="800"
+          height="400"
+        />
+      </div>
+    </article>
+
+    <article role="article">
+      <p><strong>Camera post</strong> — CR indicates capture</p>
+      <div class="media">
+        <button
+          class="cr"
+          type="button"
+          aria-label="Content Credentials: Captured with iPhone 15 Pro"
+        >
+          CR
+        </button>
+        <img
+          src="https://picsum.photos/seed/cam1/800/400"
+          alt="camera"
+          width="800"
+          height="400"
+        />
+      </div>
+    </article>
+
+    <article role="article">
+      <p><strong>CR only</strong> — panel reveals AI on click</p>
+      <div class="media">
+        <button class="cr" type="button" id="cr-panel" aria-label="Content Credentials" aria-controls="cred-panel">
+          CR
+        </button>
+        <img
+          src="https://picsum.photos/seed/panel1/800/400"
+          alt="panel"
+          width="800"
+          height="400"
+        />
+      </div>
+      <div id="cred-panel" class="panel" role="dialog">
+        Content Credentials<br />
+        Created with DALL·E<br />
+        AI was used to generate all of this image<br />
+        Issued on 2026-01-01
+      </div>
+    </article>
+
+    <script>
+      document.getElementById("cr-panel").addEventListener("click", () => {
+        document.getElementById("cred-panel").classList.toggle("open");
+      });
+    </script>
+  </body>
+</html>
