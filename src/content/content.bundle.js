@@ -354,7 +354,7 @@ async function saveSettings(patch) {
 }
 
 /**
- * LinkedIn CR Blocker — content script
+ * LinkedIn AI Blocked — content script
  * Finds Content Credentials (CR / C2PA) marks and blurs/hides AI media.
  */
 
@@ -846,7 +846,7 @@ if (!globalThis.__HUMAN_ONLY_BOOTED) {
   // Visible to page/CDP so we can verify injection (isolated world otherwise hides globals)
   try {
     document.documentElement.setAttribute("data-human-only", "active");
-    document.documentElement.dataset.humanOnlyExt = "linkedin-cr-blocker";
+    document.documentElement.dataset.humanOnlyExt = "linkedin-ai-blocked";
   } catch {
     /* ignore */
   }
