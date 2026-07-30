@@ -15,30 +15,50 @@ async function loadStats() {
   }
 }
 
-function syncShellEnabled(on) {
-  const shell = document.querySelector(".shell");
-  if (!shell) return;
-  shell.classList.toggle("is-off", !on);
-  shell.dataset.enabled = on ? "true" : "false";
+function syncPower(on) {
+  const app = document.getElementById("app");
+  if (app) app.dataset.on = on ? "true" : "false";
+}
+
+/** Specular highlight follows pointer — makes glass feel physical */
+function bindSpecular() {
+  const vessel = document.querySelector(".vessel");
+  const specular = document.getElementById("specular");
+  if (!vessel || !specular) return;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  vessel.addEventListener("pointermove", (e) => {
+    const r = vessel.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    specular.style.transform = `translate(${x * 28}px, ${y * 22}px)`;
+  });
+
+  vessel.addEventListener("pointerleave", () => {
+    specular.style.transform = "translate(0, 0)";
+  });
 }
 
 async function init() {
   const s = await loadSettings();
   $("enabled").checked = s.enabled;
-  syncShellEnabled(s.enabled);
+  syncPower(s.enabled);
   $("mode").value = s.mode;
   $("action").value = s.action;
   $("blockUnknownCr").checked = s.blockUnknownCr;
   $("inspectPanels").checked = s.inspectPanels;
   $("collapsePosts").checked = s.collapsePosts;
   await loadStats();
+  bindSpecular();
 
   const persist = async (patch) => {
     await saveSettings(patch);
   };
 
   $("enabled").addEventListener("change", (e) => {
-    syncShellEnabled(e.target.checked);
+    syncPower(e.target.checked);
     persist({ enabled: e.target.checked });
   });
   $("mode").addEventListener("change", (e) => persist({ mode: e.target.value }));

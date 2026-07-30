@@ -1,6 +1,6 @@
 {
   "name": "linkedin-ai-blocker",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Hide LinkedIn images marked with Content Credentials (CR) as AI-generated",
   "type": "module",

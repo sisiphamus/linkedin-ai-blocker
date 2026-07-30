@@ -7,104 +7,145 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <div class="shell" data-enabled="true">
-      <!-- Liquid substrate -->
-      <div class="liquid" aria-hidden="true">
-        <span class="blob b1"></span>
-        <span class="blob b2"></span>
-        <span class="blob b3"></span>
-        <span class="caustic"></span>
-        <span class="grain"></span>
-        <span class="vignette"></span>
+    <!-- SVG material filters -->
+    <svg class="filters" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="glassDistort" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012 0.018"
+            numOctaves="2"
+            seed="3"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="14"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+        <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="12" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="app" id="app" data-on="true">
+      <!-- Scene behind the glass -->
+      <div class="scene" aria-hidden="true">
+        <div class="scene-depth"></div>
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+        <div class="orb o3"></div>
+        <div class="orb o4"></div>
+        <div class="sheen"></div>
+        <div class="noise"></div>
       </div>
 
-      <div class="glass">
-        <div class="glass-edge" aria-hidden="true"></div>
-        <div class="glass-shine" aria-hidden="true"></div>
+      <!-- Thick glass vessel -->
+      <div class="vessel">
+        <div class="vessel-fill"></div>
+        <div class="vessel-rim"></div>
+        <div class="vessel-specular" id="specular"></div>
+        <div class="vessel-inner-shadow"></div>
+        <div class="vessel-iridescence"></div>
 
-        <header class="top">
-          <div class="brand">
-            <div class="logo-wrap">
-              <img class="logo" src="icon.png" width="22" height="22" alt="" />
-            </div>
-            <div class="titles">
-              <h1>LinkedIn AI Blocker</h1>
-              <p class="sub">Content Credentials · on-device</p>
-            </div>
-          </div>
-          <label class="switch" title="Enable">
-            <input type="checkbox" id="enabled" />
-            <span class="switch-track" aria-hidden="true">
-              <span class="switch-thumb"></span>
-            </span>
-          </label>
-        </header>
-
-        <section class="panel">
-          <div class="panel-shine" aria-hidden="true"></div>
-
-          <div class="row-2">
-            <label class="field">
-              <span class="label">Block</span>
-              <div class="select-wrap">
-                <select id="mode">
-                  <option value="ai-only">AI only</option>
-                  <option value="all-cr">Any CR mark</option>
-                </select>
+        <div class="content">
+          <header class="hero">
+            <div class="identity">
+              <div class="mark">
+                <img src="icon.png" width="20" height="20" alt="" />
+                <span class="mark-glint"></span>
               </div>
-            </label>
-            <label class="field">
-              <span class="label">Action</span>
-              <div class="select-wrap">
-                <select id="action">
-                  <option value="blur">Blur</option>
-                  <option value="hide">Hide</option>
-                  <option value="badge">Badge</option>
-                </select>
+              <div class="copy">
+                <h1>LinkedIn AI Blocker</h1>
+                <p>Local · Content Credentials</p>
               </div>
+            </div>
+            <label class="power" title="Enable">
+              <input type="checkbox" id="enabled" />
+              <span class="power-ui">
+                <span class="power-well"></span>
+                <span class="power-knob"></span>
+              </span>
             </label>
-          </div>
+          </header>
 
-          <div class="divider"></div>
+          <section class="module">
+            <div class="module-rim"></div>
+            <div class="module-shine"></div>
 
-          <div class="checks">
-            <label class="check">
-              <input type="checkbox" id="blockUnknownCr" />
-              <span class="box" aria-hidden="true"></span>
-              <span class="check-text">Block unconfirmed CR</span>
-            </label>
-            <label class="check">
-              <input type="checkbox" id="inspectPanels" />
-              <span class="box" aria-hidden="true"></span>
-              <span class="check-text">Read CR panels</span>
-            </label>
-            <label class="check">
-              <input type="checkbox" id="collapsePosts" />
-              <span class="box" aria-hidden="true"></span>
-              <span class="check-text">Collapse posts</span>
-            </label>
-          </div>
-        </section>
+            <div class="controls">
+              <label class="field">
+                <span class="eyebrow">Block</span>
+                <div class="select-shell">
+                  <select id="mode">
+                    <option value="ai-only">AI only</option>
+                    <option value="all-cr">Any CR mark</option>
+                  </select>
+                  <span class="chev" aria-hidden="true"></span>
+                </div>
+              </label>
+              <label class="field">
+                <span class="eyebrow">Action</span>
+                <div class="select-shell">
+                  <select id="action">
+                    <option value="blur">Blur</option>
+                    <option value="hide">Hide</option>
+                    <option value="badge">Badge</option>
+                  </select>
+                  <span class="chev" aria-hidden="true"></span>
+                </div>
+              </label>
+            </div>
 
-        <section class="stats">
-          <div class="stat">
-            <strong id="blocked">0</strong>
-            <span>blocked</span>
-          </div>
-          <div class="stat">
-            <strong id="scanned">0</strong>
-            <span>scanned</span>
-          </div>
-          <div class="stat">
-            <strong id="revealed">0</strong>
-            <span>shown</span>
-          </div>
-        </section>
+            <div class="hairline"></div>
 
-        <footer class="foot">
-          <button type="button" id="resetStats" class="ghost">Reset</button>
-          <p class="note">Filters only CR-marked media on LinkedIn.</p>
-        </footer>
+            <div class="toggles">
+              <label class="row">
+                <input type="checkbox" id="blockUnknownCr" />
+                <span class="chip" aria-hidden="true"></span>
+                <span class="row-label">Block unconfirmed CR</span>
+              </label>
+              <label class="row">
+                <input type="checkbox" id="inspectPanels" />
+                <span class="chip" aria-hidden="true"></span>
+                <span class="row-label">Read CR panels</span>
+              </label>
+              <label class="row">
+                <input type="checkbox" id="collapsePosts" />
+                <span class="chip" aria-hidden="true"></span>
+                <span class="row-label">Collapse posts</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="metrics">
+            <div class="metric">
+              <strong id="blocked">0</strong>
+              <span>Blocked</span>
+            </div>
+            <div class="metric">
+              <strong id="scanned">0</strong>
+              <span>Scanned</span>
+            </div>
+            <div class="metric">
+              <strong id="revealed">0</strong>
+              <span>Shown</span>
+            </div>
+          </section>
+
+          <footer class="base">
+            <button type="button" id="resetStats" class="pill">Reset</button>
+            <p class="hint">Only CR-marked media on LinkedIn</p>
+          </footer>
+        </div>
       </div>
     </div>
 
