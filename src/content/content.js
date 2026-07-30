@@ -493,8 +493,19 @@ async function init() {
   }, 1200);
 }
 
-init().catch((e) => console.warn("[CR Blocker] init failed", e));
+// Guard re-injection (scripting.executeScript may run more than once)
+if (!globalThis.__HUMAN_ONLY_BOOTED) {
+  globalThis.__HUMAN_ONLY_BOOTED = true;
+  // Visible to page/CDP so we can verify injection (isolated world otherwise hides globals)
+  try {
+    document.documentElement.setAttribute("data-human-only", "active");
+    document.documentElement.dataset.humanOnlyExt = "linkedin-cr-blocker";
+  } catch {
+    /* ignore */
+  }
+  init().catch((e) => console.warn("[CR Blocker] init failed", e));
 
-// Debug helpers
-globalThis.__humanOnlyRescan = () => scan(document);
-globalThis.__humanOnlySettings = () => settings;
+  // Debug helpers (isolated world only)
+  globalThis.__humanOnlyRescan = () => scan(document);
+  globalThis.__humanOnlySettings = () => settings;
+}

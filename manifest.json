@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LinkedIn CR Blocker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Hide LinkedIn images and posts that carry Content Credentials (CR) marks for AI-generated media. Free, local, no uploads.",
   "icons": {
     "16": "icons/icon16.png",
@@ -20,7 +20,7 @@
     "service_worker": "src/background/service-worker.js",
     "type": "module"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "scripting", "tabs"],
   "host_permissions": [
     "*://www.linkedin.com/*",
     "*://linkedin.com/*"
@@ -31,10 +31,10 @@
         "*://www.linkedin.com/*",
         "*://linkedin.com/*"
       ],
-      "js": ["src/content/content.js"],
+      "js": ["src/content/content.bundle.js"],
       "css": ["src/content/styles.css"],
       "run_at": "document_idle",
-      "type": "module"
+      "all_frames": false
     }
   ]
 }
