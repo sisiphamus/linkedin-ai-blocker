@@ -99,6 +99,11 @@ await globalThis.__humanOnlyRescan()
 - LinkedIn DOM changes; selectors are heuristic and may need updates
 - Panel inspection is best-effort and may miss some A/B UI variants
 
+
+## Topics
+
+Suggested GitHub topics: `chrome-extension`, `linkedin`, `c2pa`, `content-credentials`, `privacy`, `browser-extension`.
+
 ## License
 
 MIT
