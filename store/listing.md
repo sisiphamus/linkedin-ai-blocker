@@ -63,3 +63,7 @@ Filter LinkedIn feed media that carries Content Credentials marks for AI-generat
 - No remote code
 - Data encrypted in transit: N/A (no network collection)
 - Local storage only for settings
+
+## Source
+
+https://github.com/sisiphamus/linkedin-ai-blocker
