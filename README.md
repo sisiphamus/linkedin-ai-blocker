@@ -1,5 +1,7 @@
 # LinkedIn AI Blocker
 
+**Repo:** https://github.com/sisiphamus/linkedin-ai-blocker
+
 Free browser extension that **hides or blurs LinkedIn images** when LinkedIn itself shows **Content Credentials (CR / C2PA)** marks for AI-generated or AI-edited media.
 
 No uploads. No paid APIs. Runs entirely in your browser.
