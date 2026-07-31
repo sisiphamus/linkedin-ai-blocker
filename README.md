@@ -106,4 +106,4 @@ Suggested GitHub topics: `chrome-extension`, `linkedin`, `c2pa`, `content-creden
 
 ## License
 
-MIT
+MIT License
