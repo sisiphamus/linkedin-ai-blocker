@@ -7,3 +7,7 @@ node_modules/
 store/dist/
 store/screenshots/*.png
 store/screenshots/*.jpg
+__pycache__/
+*.pyc
+scripts/cws_finish_submit.py
+store/SUBMIT-NOW.md
