@@ -107,3 +107,7 @@ Suggested GitHub topics: `chrome-extension`, `linkedin`, `c2pa`, `content-creden
 ## License
 
 MIT License
+
+## Attribution
+
+Commits use the `sisiphamus` GitHub identity.
